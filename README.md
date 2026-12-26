@@ -1,7 +1,7 @@
 # PDF Deskew Tool
 
 [![PyPI version](https://badge.fury.io/py/pdf-deskew.svg)](https://badge.fury.io/py/pdf-deskew)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](LICENSE)
 [![CI](https://github.com/Tinnci/pdf_deskew/actions/workflows/ci.yml/badge.svg)](https://github.com/Tinnci/pdf_deskew/actions/workflows/ci.yml)
 
 PDF Deskew Tool is a desktop and command-line utility for correcting skewed scanned PDF pages. It renders pages with PyMuPDF, detects skew with OpenCV and `deskew`, then writes a corrected PDF with optional cleanup steps.
@@ -107,6 +107,6 @@ Development setup, quality checks, release notes, and contribution guidance are 
 
 ## License / 许可证
 
-This project is licensed under the [MIT License](LICENSE).
+This project is licensed under the [MIT + No Capture License (MITNC-1.1)](LICENSE).
 
-本项目使用 [MIT License](LICENSE)。
+本项目使用 [MIT + No Capture License (MITNC-1.1)](LICENSE)。

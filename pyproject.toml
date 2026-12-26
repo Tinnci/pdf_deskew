@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
@@ -10,14 +10,14 @@ authors = [
     {name = "driezy", email = "luoyido@outlook.com"},
 ]
 readme = "README.md"
-license = {text = "MIT"}
+license = "LicenseRef-MITNC-1.1"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
 keywords = ["pdf", "deskew", "image-processing", "gui", "pyqt6", "opencv"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Environment :: X11 Applications :: Qt",
     "Intended Audience :: End Users/Desktop",
-    "License :: OSI Approved :: MIT License",
     "Natural Language :: Chinese (Simplified)",
     "Natural Language :: English",
     "Operating System :: OS Independent",
