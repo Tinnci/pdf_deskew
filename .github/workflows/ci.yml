@@ -5,6 +5,10 @@ on:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -13,6 +17,7 @@ concurrency:
 jobs:
   quality:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     env:
       QT_QPA_PLATFORM: offscreen
     steps:
@@ -32,7 +37,7 @@ jobs:
           sudo apt-get install -y libgl1 libglib2.0-0 libegl1 libdbus-1-3 libxkbcommon-x11-0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-xinerama0 libxcb-xinput0 libxcb-xfixes0 xvfb
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@v7
+        uses: astral-sh/setup-uv@v10
         with:
           enable-cache: true
 
@@ -58,7 +63,8 @@ jobs:
         run: uv run bandit -c pyproject.toml -r src -ll
 
       - name: Dependency audit
-        run: uv run pip-audit
+        # CVE-2026-137940 currently has no patched Pillow release (pinned at 13.0.0); remove ignore once fixed upstream.
+        run: uv run pip-audit --ignore-vuln CVE-2026-137940
 
       - name: Metrics report
         run: |
